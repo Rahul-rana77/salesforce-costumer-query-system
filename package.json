@@ -1,0 +1,54 @@
+{
+  "name": "salesforce-react-integration",
+  "version": "2.1.0",
+  "author": "Philippe Ozil",
+  "description": "Sample integration project between Salesforce and a React application",
+  "license": "see LICENSE file",
+  "private": true,
+  "type": "module",
+  "main": "server/server.js",
+  "dependencies": {
+    "@salesforce-ux/design-system": "^2.28.1",
+    "browserify": "^17.0.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "jsforce": "^3.10.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "babelify": "^10.0.0",
+    "eslint": "^9.39.1",
+    "eslint-plugin-react": "^7.37.5",
+    "prettier": "^3.6.2",
+    "uglify-js": "^3.19.3"
+  },
+  "scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "lint": "eslint .",
+  "prettier": "prettier --write \"**/*.{css,html,js,json,md}\"",
+  "build": "rimraf public/scripts && mkdirp public/scripts && browserify -t [ babelify --presets [ @babel/preset-env @babel/preset-react ] ] client/*.js | uglifyjs > public/scripts/bundle.min.js",
+  "start": "node server/index.js",
+  "build-n-start": "npm run build && npm run start"
+},
+  "keywords": [
+    "React",
+    "Salesforce",
+    "Lightning",
+    "SLDS"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pozil/salesforce-react-integration"
+  },
+  "engines": {
+    "node": ">= 22.0.0"
+  },
+  "volta": {
+    "node": "22.20.0"
+  }
+}
